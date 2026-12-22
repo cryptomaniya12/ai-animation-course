@@ -71,7 +71,7 @@ export const COURSE_INFO = {
           isFreePreview: true,
           description:
             "Is Part 1 mein seekho kaise @gaon_ghar.ai jaisi viral 2D cartoon emotional story ki script aur consistent characters banaye jaate hain.",
-          videoUrl: "/api/video/part1",
+          videoUrl: "https://www.youtube.com/embed/C8nvJtkOSFA?rel=0&modestbranding=1",
         },
         {
           id: "part2",
@@ -79,7 +79,7 @@ export const COURSE_INFO = {
           duration: "19:26",
           description:
             "Part 2 mein dekho kaise cartoon characters ko animate karna hai, natural expressions aur smooth camera movement laana hai.",
-          videoUrl: "/api/video/part2",
+          videoUrl: "https://www.youtube.com/embed/PrXem4bqhGw?rel=0&modestbranding=1",
         },
         {
           id: "part3",
@@ -87,7 +87,7 @@ export const COURSE_INFO = {
           duration: "19:56",
           description:
             "Part 3 mein complete final editing, emotional BGM sync, sound effects aur Instagram/YouTube Shorts par viral karne ki strategy.",
-          videoUrl: "/api/video/part3",
+          videoUrl: "https://www.youtube.com/embed/wgrxCw5oDYc?rel=0&modestbranding=1",
         },
       ],
     },
