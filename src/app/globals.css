@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #09090b;
-  --foreground: #f4f4f5;
+  --background: #fdf6ec;
+  --foreground: #231914;
 }
 
 @theme inline {
@@ -17,7 +17,7 @@ html {
 }
 
 body {
-  background-color: #09090b;
-  color: #f4f4f5;
+  background-color: #fdf6ec;
+  color: #231914;
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
 }
