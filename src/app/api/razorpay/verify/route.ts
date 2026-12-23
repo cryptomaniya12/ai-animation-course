@@ -42,13 +42,19 @@ export async function POST(req: Request) {
     const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
     if (supabaseUrl && serviceKey && userId) {
       const admin = createClient(supabaseUrl, serviceKey);
-      await admin.from("enrollments").upsert({
-        user_id: userId,
-        email: email || "",
-        payment_id: razorpay_payment_id,
-        order_id: razorpay_order_id,
-        status: "paid",
-      });
+      const { error: upsertError } = await admin.from("enrollments").upsert(
+        {
+          user_id: userId,
+          email: email || "",
+          payment_id: razorpay_payment_id,
+          order_id: razorpay_order_id,
+          status: "paid",
+        },
+        { onConflict: "user_id" }
+      );
+      if (upsertError) {
+        console.error("Supabase enrollment upsert error:", upsertError.message);
+      }
     }
 
     return NextResponse.json({
