@@ -235,12 +235,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setIsEnrolled(true);
       return;
     }
-    await supabase.from("enrollments").upsert({
-      user_id: user.id,
-      email: user.email,
-      payment_id: paymentId || "razorpay_verified",
-      status: "paid",
-    });
+    const { error } = await supabase.from("enrollments").upsert(
+      {
+        user_id: user.id,
+        email: user.email,
+        payment_id: paymentId || "razorpay_verified",
+        status: "paid",
+      },
+      { onConflict: "user_id" }
+    );
+    if (error) {
+      console.error("Failed to save enrollment:", error.message);
+    }
     setIsEnrolled(true);
   }
 
