@@ -23,7 +23,7 @@ export const COURSE_INFO = {
   tagline:
     "Cartoon Story, Emotional Reels aur YouTube Shorts ke liye 80M+ Views wali 2D AI Animation Videos banana seekho — bilkul zero se, easy Hinglish mein!",
   bannerImage: "/images/course-banner.jpg",
-  priceINR: 5,
+  priceINR: 249,
   originalPriceINR: 1999,
   discountLabel: "Special Offer • Instant Access",
   language: "Easy Hindi / Hinglish",
