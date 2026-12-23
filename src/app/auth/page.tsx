@@ -25,11 +25,11 @@ function AuthForm() {
     setError("");
 
     if (!email.includes("@")) {
-      setError("कृपया सही ईमेल पता डालें।");
+      setError("Kripya sahi email address daalein.");
       return;
     }
     if (password.length < 6) {
-      setError("पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।");
+      setError("Password kam se kam 6 characters ka hona chahiye.");
       return;
     }
 
@@ -49,37 +49,37 @@ function AuthForm() {
   }
 
   return (
-    <div className="w-full max-w-md rounded-3xl border border-[#E7D8C3] bg-white p-7 sm:p-9 shadow-xl shadow-orange-900/10">
+    <div className="w-full max-w-md rounded-3xl border border-zinc-800 bg-[#121217] p-7 sm:p-9 shadow-2xl">
       <div className="text-center mb-7">
-        <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF5E1] border border-[#E59A1A]/40 px-3 py-1 text-xs font-semibold text-[#B9381E] mb-3">
-          <Sparkles className="h-3.5 w-3.5 text-[#D94E28]" />
-          <span>{isDemoMode ? "Demo Auth Mode" : "स्टूडेंट पोर्टल"}</span>
+        <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 px-3 py-1 text-xs font-medium text-amber-300 mb-3">
+          <Sparkles className="h-3.5 w-3.5" />
+          <span>{isDemoMode ? "Demo Auth Mode" : "Student Portal"}</span>
         </div>
-        <h1 className="text-2xl font-extrabold text-[#231914]">
-          {mode === "signup" ? "अपना अकाउंट बनाएं" : "वापस स्वागत है"}
+        <h1 className="text-2xl font-extrabold text-white">
+          {mode === "signup" ? "Apna Account Banayein" : "Wapas Swagat Hai"}
         </h1>
-        <p className="mt-1.5 text-sm text-[#5C493B]">
+        <p className="mt-1.5 text-sm text-zinc-400">
           {mode === "signup"
-            ? "कोर्स खरीदने और देखने के लिए ईमेल से साइन-अप करें"
-            : "अपने रजिस्टर्ड ईमेल से लॉगिन करें"}
+            ? "Course buy aur access karne ke liye email se sign up karein"
+            : "Apne registered email se login karein"}
         </p>
       </div>
 
       {/* Mode Switcher */}
-      <div className="grid grid-cols-2 rounded-xl bg-[#FAF0E1] p-1 border border-[#E7D8C3] mb-6">
+      <div className="grid grid-cols-2 rounded-xl bg-zinc-900 p-1 border border-zinc-800 mb-6">
         <button
           type="button"
           onClick={() => {
             setMode("signup");
             setError("");
           }}
-          className={`rounded-lg py-2 text-sm font-bold transition-all cursor-pointer ${
+          className={`rounded-lg py-2 text-sm font-semibold transition-all active:scale-95 cursor-pointer ${
             mode === "signup"
-              ? "bg-gradient-to-r from-[#E59A1A] to-[#D94E28] text-white shadow"
-              : "text-[#6B5647] hover:text-[#231914]"
+              ? "bg-amber-400 text-zinc-950 shadow"
+              : "text-zinc-400 hover:text-white"
           }`}
         >
-          Sign Up (नया खाता)
+          Sign Up
         </button>
         <button
           type="button"
@@ -87,72 +87,72 @@ function AuthForm() {
             setMode("login");
             setError("");
           }}
-          className={`rounded-lg py-2 text-sm font-bold transition-all cursor-pointer ${
+          className={`rounded-lg py-2 text-sm font-semibold transition-all active:scale-95 cursor-pointer ${
             mode === "login"
-              ? "bg-gradient-to-r from-[#E59A1A] to-[#D94E28] text-white shadow"
-              : "text-[#6B5647] hover:text-[#231914]"
+              ? "bg-amber-400 text-zinc-950 shadow"
+              : "text-zinc-400 hover:text-white"
           }`}
         >
-          Log In (लॉगिन)
+          Log In
         </button>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         {mode === "signup" && (
           <div>
-            <label className="block text-xs font-semibold text-[#3B2E26] mb-1.5">
-              आपका नाम (Full Name)
+            <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+              Full Name
             </label>
             <div className="relative">
-              <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8A7566]" />
+              <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
               <input
                 type="text"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="जैसे: Rahul Sharma"
-                className="w-full rounded-xl border border-[#E7D8C3] bg-[#FDF6EC] pl-10 pr-4 py-3 text-sm text-[#231914] placeholder:text-[#9C8677] focus:border-[#D94E28] focus:outline-none"
+                placeholder="e.g. Rahul Sharma"
+                className="w-full rounded-xl border border-zinc-800 bg-zinc-950 pl-10 pr-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-amber-500 focus:outline-none transition-colors"
               />
             </div>
           </div>
         )}
 
         <div>
-          <label className="block text-xs font-semibold text-[#3B2E26] mb-1.5">
-            ईमेल पता (Email Address)
+          <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+            Email Address
           </label>
           <div className="relative">
-            <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8A7566]" />
+            <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full rounded-xl border border-[#E7D8C3] bg-[#FDF6EC] pl-10 pr-4 py-3 text-sm text-[#231914] placeholder:text-[#9C8677] focus:border-[#D94E28] focus:outline-none"
+              className="w-full rounded-xl border border-zinc-800 bg-zinc-950 pl-10 pr-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-amber-500 focus:outline-none transition-colors"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-[#3B2E26] mb-1.5">
-            पासवर्ड (Password)
+          <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+            Password
           </label>
           <div className="relative">
-            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8A7566]" />
+            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
             <input
               type="password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="कम से कम 6 अक्षर"
-              className="w-full rounded-xl border border-[#E7D8C3] bg-[#FDF6EC] pl-10 pr-4 py-3 text-sm text-[#231914] placeholder:text-[#9C8677] focus:border-[#D94E28] focus:outline-none"
+              placeholder="Min 6 characters"
+              className="w-full rounded-xl border border-zinc-800 bg-zinc-950 pl-10 pr-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-amber-500 focus:outline-none transition-colors"
             />
           </div>
         </div>
 
         {error && (
-          <div className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-xs text-red-700 font-medium">
+          <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs text-red-300">
             {error}
           </div>
         )}
@@ -160,22 +160,22 @@ function AuthForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#E59A1A] to-[#D94E28] px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-600/20 hover:brightness-105 transition-all disabled:opacity-60 cursor-pointer"
+          className="btn-shimmer group w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-5 py-3.5 text-sm font-bold text-zinc-950 shadow-lg shadow-amber-500/25 hover:brightness-110 hover:-translate-y-0.5 active:scale-[0.96] transition-all disabled:opacity-60 cursor-pointer"
         >
           <span>
             {submitting
-              ? "कृपया प्रतीक्षा करें..."
+              ? "Please wait..."
               : mode === "signup"
-              ? "अकाउंट बनाएं और आगे बढ़ें"
-              : "लॉगिन करें"}
+              ? "Create Account & Continue"
+              : "Login & Continue"}
           </span>
-          <ArrowRight className="h-4 w-4" />
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
         </button>
       </form>
 
-      <p className="mt-6 text-center text-xs text-[#6B5647]">
-        <Link href="/" className="hover:text-[#D94E28] underline">
-          ← होम पेज पर वापस जाएं
+      <p className="mt-6 text-center text-xs text-zinc-500">
+        <Link href="/" className="hover:text-zinc-300 underline">
+          ← Home par wapas jayein
         </Link>
       </p>
     </div>
@@ -184,12 +184,12 @@ function AuthForm() {
 
 export default function AuthPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FDF6EC]">
+    <div className="min-h-screen flex flex-col bg-[#09090B]">
       <Navbar />
       <main className="flex-1 flex items-center justify-center px-4 py-12">
         <Suspense
           fallback={
-            <div className="text-sm text-[#5C493B]">Loading authentication...</div>
+            <div className="text-sm text-zinc-400">Loading authentication...</div>
           }
         >
           <AuthForm />

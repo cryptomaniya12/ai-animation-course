@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Brajesh Kumar (@gaon_ghar.ai) — 2D AI कार्टून वीडियो कोर्स",
+  title: "Brajesh Kumar (@gaon_ghar.ai) — 2D AI Cartoon Video Course",
   description:
-    "गांव-घर की इमोशनल 2D AI कार्टून कहानियां और YouTube Shorts बनाना सीखें — आसान हिंदी भाषा में।",
+    "Apne phone se viral 2D AI Cartoon Emotional Videos & YouTube Shorts banana seekho — step-by-step easy Hinglish mein.",
 };
 
 export default function RootLayout({
@@ -27,10 +27,10 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="hi"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
     >
-      <body className="min-h-full flex flex-col bg-[#FDF6EC] text-[#231914] selection:bg-amber-200 selection:text-[#231914]">
+      <body className="min-h-full flex flex-col bg-[#09090B] text-zinc-100 selection:bg-amber-500/30 selection:text-amber-200">
         <AuthProvider>{children}</AuthProvider>
         <Script
           src="https://checkout.razorpay.com/v1/checkout.js"

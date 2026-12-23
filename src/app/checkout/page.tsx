@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import {
   CreditCard,
   Lock,
@@ -77,7 +76,7 @@ export default function CheckoutPage() {
           email: user.email,
         },
         theme: {
-          color: "#D94E28",
+          color: "#F59E0B",
         },
         handler: async (response: {
           razorpay_order_id: string;
@@ -118,9 +117,9 @@ export default function CheckoutPage() {
 
   if (loading || !user) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#FDF6EC]">
+      <div className="min-h-screen flex flex-col bg-[#09090B]">
         <Navbar />
-        <main className="flex-1 flex items-center justify-center text-sm text-[#5C493B]">
+        <main className="flex-1 flex items-center justify-center text-sm text-zinc-400">
           Loading checkout...
         </main>
       </div>
@@ -128,58 +127,58 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FDF6EC]">
+    <div className="min-h-screen flex flex-col bg-[#09090B]">
       <Navbar />
       <main className="flex-1 flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-lg rounded-3xl border border-[#E7D8C3] bg-white p-7 sm:p-9 shadow-xl shadow-orange-900/10">
-          <div className="flex items-center justify-between border-b border-[#E7D8C3] pb-5">
+        <div className="w-full max-w-lg rounded-3xl border border-zinc-800 bg-[#121217] p-7 sm:p-9 shadow-2xl">
+          <div className="flex items-center justify-between border-b border-zinc-800 pb-5">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#D94E28]">
-                सुरक्षित पेमेंट (Secure Checkout)
+              <span className="text-xs font-semibold uppercase tracking-wider text-amber-400">
+                Secure Checkout
               </span>
-              <h1 className="text-xl sm:text-2xl font-extrabold text-[#231914] mt-1">
+              <h1 className="text-xl sm:text-2xl font-extrabold text-white mt-1">
                 {COURSE_INFO.title}
               </h1>
             </div>
-            <Lock className="h-5 w-5 text-[#2B7A4B] shrink-0" />
+            <Lock className="h-5 w-5 text-emerald-400 shrink-0" />
           </div>
 
-          <div className="mt-5 rounded-2xl bg-[#FAF0E1] border border-[#E7D8C3] p-4 text-sm">
-            <p className="text-[#6B5647] text-xs">आपका ईमेल (Signed in as):</p>
-            <p className="font-bold text-[#231914] mt-0.5">{user.email}</p>
-            <p className="text-[11px] text-[#6B5647] mt-1">
-              पेमेंट के बाद इसी ईमेल पर पूरा कोर्स अनलॉक होगा।
+          <div className="mt-5 rounded-2xl bg-zinc-900/70 border border-zinc-800 p-4 text-sm">
+            <p className="text-zinc-400 text-xs">Signed in as:</p>
+            <p className="font-semibold text-white mt-0.5">{user.email}</p>
+            <p className="text-[11px] text-zinc-500 mt-1">
+              Payment ke baad isi email par course unlock hoga.
             </p>
           </div>
 
           <div className="mt-6 space-y-2.5 text-sm">
-            <div className="flex justify-between text-[#6B5647]">
-              <span>कोर्स की असली फीस</span>
+            <div className="flex justify-between text-zinc-400">
+              <span>Course Regular Price</span>
               <span className="line-through">₹{COURSE_INFO.originalPriceINR}</span>
             </div>
-            <div className="flex justify-between text-[#2B7A4B] font-medium">
-              <span>स्पेशल छूट (75% OFF)</span>
+            <div className="flex justify-between text-emerald-400">
+              <span>Special Discount</span>
               <span>- ₹{COURSE_INFO.originalPriceINR - COURSE_INFO.priceINR}</span>
             </div>
-            <div className="flex justify-between border-t border-[#E7D8C3] pt-3 text-lg font-extrabold text-[#231914]">
-              <span>कुल पेमेंट</span>
+            <div className="flex justify-between border-t border-zinc-800 pt-3 text-lg font-extrabold text-white">
+              <span>Total Payable</span>
               <span>₹{COURSE_INFO.priceINR}</span>
             </div>
           </div>
 
-          <div className="mt-6 grid grid-cols-2 gap-3 text-xs text-[#3B2E26] font-medium">
-            <div className="flex items-center gap-2 rounded-xl border border-[#E7D8C3] bg-[#FDF6EC] px-3 py-2.5">
-              <Smartphone className="h-4 w-4 text-[#D94E28]" />
+          <div className="mt-6 grid grid-cols-2 gap-3 text-xs text-zinc-300">
+            <div className="flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-950/60 px-3 py-2.5">
+              <Smartphone className="h-4 w-4 text-amber-400" />
               <span>UPI / GPay / PhonePe</span>
             </div>
-            <div className="flex items-center gap-2 rounded-xl border border-[#E7D8C3] bg-[#FDF6EC] px-3 py-2.5">
-              <CreditCard className="h-4 w-4 text-[#D94E28]" />
+            <div className="flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-950/60 px-3 py-2.5">
+              <CreditCard className="h-4 w-4 text-amber-400" />
               <span>Debit / Credit Cards</span>
             </div>
           </div>
 
           {error && (
-            <div className="mt-5 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-xs text-red-700 font-medium">
+            <div className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs text-red-300">
               {error}
             </div>
           )}
@@ -187,19 +186,19 @@ export default function CheckoutPage() {
           <button
             onClick={handlePayment}
             disabled={paying}
-            className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#E59A1A] to-[#D94E28] px-6 py-4 text-base font-bold text-white shadow-lg shadow-orange-600/25 hover:brightness-105 transition-all disabled:opacity-60 cursor-pointer"
+            className="btn-shimmer mt-6 w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 px-6 py-4 text-base font-extrabold text-zinc-950 shadow-xl shadow-amber-500/25 hover:brightness-110 hover:-translate-y-0.5 active:scale-[0.96] transition-all disabled:opacity-60 cursor-pointer"
           >
             <Sparkles className="h-5 w-5" />
             <span>
               {paying
-                ? "पेमेंट शुरू हो रहा है..."
-                : `₹${COURSE_INFO.priceINR} पेमेंट करें और कोर्स खोलें`}
+                ? "Processing Payment..."
+                : `Pay ₹${COURSE_INFO.priceINR} & Unlock Course`}
             </span>
           </button>
 
-          <div className="mt-4 flex items-center justify-center gap-2 text-xs text-[#6B5647]">
-            <ShieldCheck className="h-4 w-4 text-[#2B7A4B]" />
-            <span>100% सुरक्षित • तुरंत एक्सेस • लाइफटाइम वैलिडिटी</span>
+          <div className="mt-4 flex items-center justify-center gap-2 text-xs text-zinc-500">
+            <ShieldCheck className="h-4 w-4 text-emerald-400" />
+            <span>100% Safe • Instant Access • Lifetime Validity</span>
           </div>
 
           <div className="mt-6 text-center">
@@ -207,9 +206,9 @@ export default function CheckoutPage() {
               href={COURSE_INFO.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs text-[#B9381E] hover:underline inline-flex items-center gap-1.5 font-semibold"
+              className="text-xs text-zinc-400 hover:text-amber-300 underline inline-flex items-center gap-1.5"
             >
-              <Video className="h-3.5 w-3.5 text-[#D94E28]" />
+              <Video className="h-3.5 w-3.5 text-amber-400" />
               <span>Create This Type Similar Video ({COURSE_INFO.instagramHandle})</span>
             </a>
           </div>
