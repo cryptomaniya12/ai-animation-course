@@ -22,7 +22,7 @@ export const COURSE_INFO = {
   tagline:
     "Cartoon Story, Explainer Video, YouTube Shorts & Instagram Reels ke liye 80M+ Views wali 2D AI Animation Videos banana seekho — bilkul zero se!",
   bannerImage: "/images/course-banner.jpg",
-  priceINR: 499,
+  priceINR: 5,
   originalPriceINR: 1999,
   discountLabel: "75% OFF • Launch Offer",
   language: "Hindi / Hinglish",
